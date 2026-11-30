@@ -18,6 +18,7 @@ enum Faute {
         SANS_NOM_VIDE = 1 << 9
 };
 
+// Meme decision que NkRefAutosave, avec une consigne contredite par faute.
 class NkVariante {
       public:
         explicit NkVariante(int fautes) : m_fautes(fautes) {}
@@ -32,6 +33,7 @@ class NkVariante {
                 if (m_fautes & ZERO_IGNORE) {
                         if (d <= 0)
                                 return false;
+                        m_ecoule += d;
                 } else if (d > 0) {
                         m_ecoule += d;
                 } else if (m_fautes & NEGATIF_COMPTE) {
@@ -44,11 +46,17 @@ class NkVariante {
                 return m_change && m_ecoule >= m_intervalle;
         }
 
+        // Une faute ne retire qu'une des deux remises a zero : garder le temps
+        // et garder la salete sont deux fautes differentes, qui ne s'annulent pas.
         void Saved() {
-                if (!(m_fautes & SAVED_GARDE_SALETE))
-                        m_change = false;
-                if (!(m_fautes & SAVED_GARDE_TEMPS))
+                if (m_fautes & SAVED_GARDE_SALETE) {
                         m_ecoule = 0;
+                        return;
+                }
+                m_change = false;
+                if (m_fautes & SAVED_GARDE_TEMPS)
+                        return;
+                m_ecoule = 0;
         }
 
         std::string Secours(const std::string &document) const {
@@ -79,44 +87,51 @@ bool JamaisVrai(NkVariante &v, long k) {
         return true;
 }
 
+void Attendre(NkVariante &v, long k) {
+        for (long i = 0; i < k; ++i)
+                v.Tick(1);
+}
+
+// 1. sans modification, aucune sauvegarde (I = 60)
 bool Test1(int f) {
         NkVariante v(f);
         return JamaisVrai(v, 3600);
 }
 
+// 2. une modification n'est pas sauvee avant l'intervalle
 bool Test2(int f) {
         NkVariante v(f);
         v.Touch();
         return JamaisVrai(v, 59);
 }
 
+// 3. la modification est sauvee a l'intervalle
 bool Test3(int f) {
         NkVariante v(f);
         v.Touch();
-        JamaisVrai(v, 59);
+        Attendre(v, 59);
         return v.Tick(1);
 }
 
+// 4. apres une sauvegarde, plus rien sans modification
 bool Test4(int f) {
         NkVariante v(f);
         v.Touch();
-        for (int i = 0; i < 60; ++i)
-                v.Tick(1);
+        Attendre(v, 60);
         v.Saved();
         return JamaisVrai(v, 120);
 }
 
+// 5. apres une longue attente, la modification est sauvee au Tick suivant,
+//    meme si ce Tick n'avance pas le temps
 bool Test5(int f) {
         NkVariante v(f);
-        v.Touch();
-        for (int i = 0; i < 60; ++i)
-                v.Tick(1);
-        v.Saved();
-        JamaisVrai(v, 120);
+        JamaisVrai(v, 3600);
         v.Touch();
         return v.Tick(0);
 }
 
+// 6. Saved() annule une sauvegarde en attente (I = 10)
 bool Test6(int f) {
         NkVariante v(f);
         v.SetIntervalle(10);
@@ -125,11 +140,13 @@ bool Test6(int f) {
         return JamaisVrai(v, 100);
 }
 
+// 7. le secours n'est pas le document
 bool Test7(int f) {
         NkVariante v(f);
         return v.Secours("D:/planches/personnages.nkref") != "D:/planches/personnages.nkref";
 }
 
+// 8. le secours commence par le chemin du document
 bool Test8(int f) {
         NkVariante v(f);
         const std::string document = "D:/planches/personnages.nkref";
@@ -137,6 +154,7 @@ bool Test8(int f) {
         return secours.size() >= document.size() && secours.compare(0, document.size(), document) == 0;
 }
 
+// 9. une planche sans nom a quand meme un secours
 bool Test9(int f) {
         NkVariante v(f);
         return !v.Secours("").empty();
@@ -185,7 +203,7 @@ void Couper(const std::string &ligne, std::vector<std::string> &mots) {
 
 int main() {
         std::vector<std::string> variantes;
-        std::vector<char> saine;
+        std::vector<bool> saine;
         std::vector<int> fautes;
 
         std::string ligne;
@@ -201,7 +219,7 @@ int main() {
                         if (mots[i] == "AUCUN")
                                 aucun = true;
                 variantes.push_back(mots[0]);
-                saine.push_back(aucun ? 1 : 0);
+                saine.push_back(aucun);
                 fautes.push_back(aucun ? 0 : FautesDe(std::vector<std::string>(mots.begin() + 1, mots.end())));
         }
 
@@ -211,10 +229,9 @@ int main() {
         std::vector<std::string> angleMort;
 
         for (size_t i = 0; i < variantes.size(); ++i) {
-                const int faute = fautes[i];
                 std::vector<int> echoues;
                 for (int t = 0; t < 9; ++t)
-                        if (!tests[t](faute))
+                        if (!tests[t](fautes[i]))
                                 echoues.push_back(t + 1);
 
                 if (echoues.empty()) {

@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -43,6 +44,9 @@ int main() {
                         }
                 }
         }
+
+        std::stable_sort(evenements.begin(), evenements.end(),
+                         [](const NkEvenement &a, const NkEvenement &b) { return a.seconde < b.seconde; });
 
         const bool naif = mode == "NAIF";
 
@@ -101,10 +105,13 @@ int main() {
         }
 
         const long dansDocument = contenu.count(document) ? contenu[document] : 0;
+        long horsDocument = changements - dansDocument;
+        if (horsDocument < 0)
+                horsDocument = -horsDocument;
         std::printf("FIN %ld\n", fin);
         std::printf("CHEMIN_COURANT %s\n", cheminCourant.c_str());
         std::printf("ETOILE %s\n", etoile ? "OUI" : "NON");
         std::printf("DOCUMENT %ld SUR %ld\n", dansDocument, changements);
-        std::printf("HORS_DOCUMENT %ld\n", changements - dansDocument);
+        std::printf("HORS_DOCUMENT %ld\n", horsDocument);
         return 0;
 }
