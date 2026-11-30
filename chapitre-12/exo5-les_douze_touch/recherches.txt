@@ -1,0 +1,65 @@
+commit : aca3850
+Dépôt : Nkentseu, code de l'outil dans Applications/NkRef/src/NkRef/.
+
+Les appels : git grep -n "board\.AddItem(\|board\.MoveSelected(\|board\.MirrorSelected(\|board\.RemoveSelected(\|board\.RaiseActive(\|board\.Pack(\|board\.BeginStroke(\|board\.AppendStrokePoint(\|board\.UndoStroke(\|board\.ClearStrokes(" -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:692:            board.AddItem(world, w, h, NkString(path));
+Applications/NkRef/src/NkRef/main.cpp:734:            board.AddItem(world, clip.width, clip.height, NkString());
+Applications/NkRef/src/NkRef/main.cpp:761:            board.MoveSelected({dx / view.zoom, dy / view.zoom});
+Applications/NkRef/src/NkRef/main.cpp:766:            board.RemoveSelected(removed);
+Applications/NkRef/src/NkRef/main.cpp:799:            const int32 other = board.RaiseActive(up);
+Applications/NkRef/src/NkRef/main.cpp:1209:                   board.BeginStroke(penR, penG, penB, penWidthPx / view.zoom, w);
+Applications/NkRef/src/NkRef/main.cpp:1304:                           board.AppendStrokePoint(view.PixelToWorld({px, py}, vp), 2.0f / view.zoom);
+Applications/NkRef/src/NkRef/main.cpp:1352:                   board.MirrorSelected(true);
+Applications/NkRef/src/NkRef/main.cpp:1355:                   board.MirrorSelected(false);
+Applications/NkRef/src/NkRef/main.cpp:1380:                   board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1460:           board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1536:                   board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1570:                   board.UndoStroke();
+Applications/NkRef/src/NkRef/main.cpp:1574:                   board.ClearStrokes();
+Applications/NkRef/src/NkRef/main.cpp:1720:                   board.Pack(16.0f);
+
+Ce que le fichier garde : git grep -n "NkRefSerialize(" -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:965:            nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+Ses arguments disent tout ce que le .nkref emporte : board (les images et les traits), view (le centre et le zoom de la camera), darkTheme et showGrid (les reglages d'affichage). Le document n'est donc pas seulement la planche : trois autres choses, sans image, changent le fichier enregistre.
+
+L'étoile : git grep -n "boardDirty = true" -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:695:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:737:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:774:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:807:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1282:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1353:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1356:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1381:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1461:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1537:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1571:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1575:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1582:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1584:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1586:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1721:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1805:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1807:            boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1809:            boardDirty = true;
+
+Les écritures directes : git grep -n "it\.scale = \|it\.rotationDeg = \|it\.opacity\|it\.mirrorX\|it\.mirrorY" -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:1323:                            it.scale = s;
+Applications/NkRef/src/NkRef/main.cpp:1338:                            it.rotationDeg = rot;
+Applications/NkRef/src/NkRef/main.cpp:1581:                    if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+Applications/NkRef/src/NkRef/main.cpp:1583:                    if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+Applications/NkRef/src/NkRef/main.cpp:1585:                    if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+Applications/NkRef/src/NkRef/main.cpp:1804:                    if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+Applications/NkRef/src/NkRef/main.cpp:1806:                    if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+Applications/NkRef/src/NkRef/main.cpp:1808:                    if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY)
+
+La caméra et les réglages : git grep -n "view\.PanByPixels(\|view\.ZoomAtPixel(\|view\.Reset()\|showGrid = !showGrid" -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:1106:            view.Reset();
+Applications/NkRef/src/NkRef/main.cpp:1152:                    view.ZoomAtPixel(factor, {wx, wy}, vp);
+Applications/NkRef/src/NkRef/main.cpp:1299:                        view.PanByPixels(dx, dy);
+Applications/NkRef/src/NkRef/main.cpp:1432:            view.Reset();
+Applications/NkRef/src/NkRef/main.cpp:1445:            view.PanByPixels(agent.panDx, agent.panDy);
+Applications/NkRef/src/NkRef/main.cpp:1447:            view.ZoomAtPixel(agent.zoomFactor, {agent.zoomPx, agent.zoomPy}, vp);
+Applications/NkRef/src/NkRef/main.cpp:1540:                    view.Reset();
+Applications/NkRef/src/NkRef/main.cpp:1725:                    view.Reset();
+Applications/NkRef/src/NkRef/main.cpp:1379:            showGrid = !showGrid; // grille (aussi dans panneau/Réglages)

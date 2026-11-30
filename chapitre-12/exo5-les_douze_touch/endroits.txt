@@ -1,0 +1,40 @@
+main.cpp:692 ajout ETOILE
+main.cpp:734 ajout ETOILE
+main.cpp:761 deplacement ETOILE
+main.cpp:766 suppression ETOILE
+main.cpp:799 profondeur ETOILE
+main.cpp:807 profondeur ETOILE
+main.cpp:1209 trait ETOILE
+main.cpp:1304 trait ETOILE
+main.cpp:1282 echelle ETOILE
+main.cpp:1323 echelle ETOILE
+main.cpp:1338 rotation ETOILE
+main.cpp:1352 miroir ETOILE
+main.cpp:1355 miroir ETOILE
+main.cpp:1380 rangement ETOILE
+main.cpp:1460 rangement ETOILE
+main.cpp:1536 rangement ETOILE
+main.cpp:1720 rangement ETOILE
+main.cpp:1570 effacement ETOILE
+main.cpp:1574 effacement ETOILE
+main.cpp:1581 opacite ETOILE
+main.cpp:1583 miroir ETOILE
+main.cpp:1585 miroir ETOILE
+main.cpp:1804 opacite ETOILE
+main.cpp:1806 miroir ETOILE
+main.cpp:1808 miroir ETOILE
+main.cpp:1299 grille SANS_ETOILE
+main.cpp:1152 grille SANS_ETOILE
+main.cpp:1445 grille SANS_ETOILE
+main.cpp:1447 grille SANS_ETOILE
+main.cpp:1540 grille SANS_ETOILE
+main.cpp:1725 grille SANS_ETOILE
+main.cpp:1379 grille ETOILE
+main.cpp:1106 ouverture ETOILE
+main.cpp:1432 ouverture ETOILE
+
+Le treizième : main.cpp:1299 theme. C'est le deplacement de la camera (view.PanByPixels), et le zoom de la ligne 1152 : le fichier .nkref garde view (centre et zoom), aucun des deux n'allume l'etoile. Le genre « theme » est ici celui de l'affichage enregistre — la camera, la grille, les couleurs — absent des douze genres annonces, qui ne parlent tous que de la planche.
+
+Comment je l'ai trouvé : en lisant les arguments de NkRefSerialize a la ligne 965, pas en cherchant des appels a board.*. Les quatre arguments sont board, imgs, view, et le couple (darkTheme, showGrid) : deux d'entre eux ne sont pas la planche. J'ai ensuite cherche qui ecrit view et showGrid (git grep -n "view\.PanByPixels(\|view\.ZoomAtPixel(\|showGrid = !showGrid"), et compare a la liste des dix-neuf « boardDirty = true ». Ni PanByPixels (1299), ni ZoomAtPixel (1152), ni les crochets d'agent (1445, 1447) n'y figurent.
+
+Ce que l'étoile change au branchement : l'etoile n'est pas un signal de « la planche a change », c'est un signal de « le fichier enregistre changerait ». Elle allume donc des choses que Touch ne doit pas forcement voir (ouvrir une planche, 1106 et 1432, remet boardDirty a vrai alors que rien n'a ete modifie) et laisse passer l'inverse : deplacer la camera, zoomer, changer la grille ne l'allument pas. Brancher Touch sur boardDirty donnerait donc deux fautes opposees — des sauvegardes de secours sans aucune modification, et une camera perdue a la reouverture. Il faut appeler Touch a chaque endroit qui modifie ce que NkRefSerialize ecrit : les images et les traits (les six fonctions du Board et les ecritures directes 1581-1585, 1804-1808, 1323, 1338), mais aussi 1299, 1152, 1445, 1447 et 1379 pour la camera et la grille, et surtout PAS 1106 et 1432, qui sont des ouvertures. L'etoile, elle, ne voit ni opacite ni miroirs quand on les change au panneau : six lignes SANS_ETOILE ci-dessus sont de vraies modifications d'image.
