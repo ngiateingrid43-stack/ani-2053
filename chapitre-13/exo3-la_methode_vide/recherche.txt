@@ -1,0 +1,5 @@
+commit : 590c84c
+La commande : git grep -lz 'override' -- '*.h' | xargs -0 perl -0777 -pe 's{/\*.*?\*/}{}gs; s{//[^\n]*}{}g' | perl -0777 -ne '$c += () = /override\s*\{\s*\}/g; END { print "$c\n" }'
+Le nombre trouvé : 55
+
+Trois pièges vérifiés au même commit. Une recherche sur une seule ligne (git grep -cE 'override[[:space:]]*\{[[:space:]]*\}') n'en voit que 3 : le reste ouvre l'accolade sur la ligne suivante. Une recherche multi-ligne sans filtre en annonce 53, parce qu'elle compte trois redéfinitions vides qui dorment dans un bloc d'exemple commenté de NKLogger/Sinks/NkDistributingSink.h (lignes 674 à 676) et ne compilent jamais. Le filtre qui efface les commentaires avant de compter donne 55.
