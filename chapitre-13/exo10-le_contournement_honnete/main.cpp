@@ -10,6 +10,7 @@ struct Defaut {
         bool droit = false;
         bool temoin = false;
         std::string genre;
+        bool conception = false;
         long correction = 0;
         long livraison = 0;
         long fichiers = 0;
@@ -42,6 +43,7 @@ int main() {
                 d.commentaire = commentaire == "OUI";
                 d.reversible = reversible == "OUI";
                 d.retrait = retrait == "OUI";
+                d.conception = d.genre == "CONCEPTION";
                 defauts.push_back(d);
         }
 
@@ -77,12 +79,12 @@ int main() {
                                 qualite = "DEUXIEME_COUCHE";
                         else if (!d.retrait)
                                 qualite = "SANS_RETRAIT";
-                        std::printf(" %s", qualite);
                         if (std::string(qualite) == "HONNETE")
                                 ++honnetes;
-                        if (d.genre == "CONCEPTION")
-                                std::printf(" ANNONCER");
+                        std::printf(" %s", qualite);
                 }
+                if (d.conception && std::string(decision) != "CHERCHER")
+                        std::printf(" ANNONCER");
                 std::printf("\n");
         }
 
