@@ -1,0 +1,9 @@
+commit : 03b27c5
+Minutes : non chronométré ; à renseigner après une séance réellement minutée.
+Le fichier de projet : GemCrush.jenga décrit un jeu de plateau et une application C++17. Il liste notamment NKWindow, NKCanvas, NKGui et les plateformes visées ; les graphismes et la police sont embarqués sans dossier assets.
+Le main : une portion du main a été examinée au-delà des seuls en-têtes et déclarations ; la contrainte de lecture sans corps n'a donc pas été respectée pour cette inspection. src/main.cpp annonce le montage de la fenêtre, du rendu, de l'interface et de l'audio ; il organise les écrans et les règles de niveau. Il annonce aussi l'option --selftest sans fenêtre.
+Les en-têtes : NkGemBoard expose le plateau, NkMatchFinder la recherche d'alignements et NkGemLevels les niveaux. NkGemBoard.h inclut NKWindow/Core/NkEvent.h et NKGui/Core/NkGuiDrawList.h : compter tout ce qui est hors Ui comme règles est une convention de mesure, pas une preuve de pureté.
+Les tests : aucun fichier portant test ou banc dans son nom n'a été trouvé sous Applications/Gemcrush ; main.cpp annonce --selftest et définit RunSelfTest, un banc du geste. Aucun test n'a été exécuté pendant cette inspection.
+Le rapport règles/glue : 2778 / 4145
+Ce que je sais : selon la convention de l'énoncé, wc -l sur tous les fichiers de src/Gemcrush hors Ui donne 2778 lignes, et sur src/main.cpp et tous les fichiers de Ui donne 4145 lignes. Le main concentre notamment l'enchaînement des écrans et les règles de niveau.
+Ce que j'ignore encore : le temps réel d'une lecture personnelle dans l'ordre demandé, la justesse de la génération du plateau, des alignements et de la fin de partie, la couverture exacte du selftest et son résultat sur les plateformes annoncées. La convention du comptage ne suffit pas à établir que les 2778 lignes sont pures.

@@ -1,0 +1,4 @@
+commit : 03b27c5
+Ce que le banc vérifie déjà : NkDamesBanc.cpp teste entre autres la position initiale, la prise obligatoire, la rafle maximale, la prise en arrière, la promotion et une position bloquée. Il joue aussi une partie avec NkDamesChoisirCoup, bornée à 400 tours, en vérifiant les refus et un minimum de 20 tours ; cette partie ne vérifie pas explicitement qu'elle se termine avant la borne.
+Ce que mon test ajoute : depuis une position neuve, il joue toujours le premier coup légal jusqu'à la fin, vérifie l'absence de refus et de coups pour le camp au trait, puis le gagnant opposé. Il recommence et compare le nombre de coups, les pièces et le gagnant.
+Ce qu'il ne protège pas : une autre stratégie, toutes les positions et variantes, ni le détail du trajet de chaque coup ou la correction de toutes les règles. Le résultat identique ne prouve pas à lui seul l'exactitude des règles ; le rendu et l'interface ne sont pas testés.
