@@ -1,0 +1,10 @@
+[2026-12-22 22:00:39.924] [INF] [default] [: in ] -> [NkDAELoader] OK 'zup.dae' : 1 meshes, 3 verts, 3 indices, 1 sous-meshes (Z_UP->Y)
+zup.dae : 3 sommets
+(1, 0, -0)
+(0, 0, -1)
+(0, 2, -0)
+[2026-12-22 22:00:39.924] [INF] [default] [: in ] -> [NkDAELoader] OK 'yup.dae' : 1 meshes, 3 verts, 3 indices, 1 sous-meshes
+yup.dae : 3 sommets
+(1, 0, 0)
+(0, 1, 0)
+(0, 0, 2)

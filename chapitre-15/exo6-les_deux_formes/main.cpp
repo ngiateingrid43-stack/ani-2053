@@ -1,0 +1,4 @@
+#include <iostream>
+#include <set>
+#include <string>
+int main(){long long n,taille,m;if(!(std::cin>>n>>taille>>m))return 0;long long ti=0,ts=0,cher=0;std::set<std::string> types;for(long long i=0;i<m;++i){std::string op;std::cin>>op;long long k=0;if(op!="REORDONNER")std::cin>>k;long long inv=0;if(op=="DEPLACER")inv=8+4*k;else if(op=="TOURNER")inv=4+4*k;else if(op=="REORDONNER")inv=8;else if(op=="SUPPRIMER")inv=k*(taille+4);else if(op=="RANGER")inv=12*k;else if(op=="AJOUTER")inv=4*k;long long snap=n*taille;std::cout<<op<<" INVERSE "<<inv<<" INSTANTANE "<<snap<<" RETENU "<<(inv<snap?"INVERSE":"INSTANTANE")<<'\n';ti+=inv;ts+=snap;if(inv>=snap)++cher;types.insert(op);if(op=="SUPPRIMER")n-=k;else if(op=="AJOUTER")n+=k;}std::cout<<"TOTAL_INVERSE "<<ti<<"\nTOTAL_INSTANTANE "<<ts<<"\nINVERSES_A_ECRIRE "<<types.size()<<"\nPLUS_CHERES "<<cher<<"\nELEMENTS "<<n<<'\n';}

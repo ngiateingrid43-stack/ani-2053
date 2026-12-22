@@ -1,0 +1,5 @@
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+int main(){std::string line;unsigned long long bin=0,txt=0,total=0;while(std::getline(std::cin,line)){std::istringstream in(line);std::string type;in>>type;if(type=="FICHIER"){std::string name;unsigned long long size,n;in>>name>>size>>n;if(size>=84&&size==84+50*n){++bin;total+=3*n;std::cout<<name<<" BINAIRE "<<n<<" TRIANGLES "<<3*n<<" SOMMETS\n";}else{++txt;std::cout<<name<<" TEXTE\n";}}else if(type=="EXPORT"){std::string name;unsigned long long n;in>>name>>n;std::cout<<name<<" TAILLE "<<84+50*n<<'\n';}else if(type=="SOURCE"){std::vector<std::string> keep,lost;std::string x;while(in>>x)(x=="POSITION"||x=="NORMALE"?keep:lost).push_back(x);std::cout<<"GARDE";if(keep.empty())std::cout<<" AUCUNE";else for(const auto &v:keep)std::cout<<' '<<v;std::cout<<"\nPERDU";if(lost.empty())std::cout<<" AUCUNE";else for(const auto &v:lost)std::cout<<' '<<v;std::cout<<'\n';}}std::cout<<"BINAIRES "<<bin<<"\nTEXTES "<<txt<<"\nSOMMETS "<<total<<'\n';}

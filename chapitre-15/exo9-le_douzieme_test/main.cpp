@@ -1,0 +1,5 @@
+#include <deque>
+#include <iostream>
+#include <string>
+#include <vector>
+int main(){long long depth,value;if(!(std::cin>>depth>>value))return 0;std::deque<long long> past;std::vector<long long> future;long long last=0,push=0,merge=0,forgot=0;std::string op;while(std::cin>>op){if(op=="AVANT"){long long g;std::cin>>g;if(g!=0&&g==last&&!past.empty())++merge;else{last=g;past.push_back(value);future.clear();++push;while(past.size()>static_cast<unsigned long long>(depth)){past.pop_front();++forgot;}}}else if(op=="POSER")std::cin>>value;else if(op=="FIN")last=0;else if(op=="VIDER"){past.clear();future.clear();last=0;}else if(op=="ANNULER"){if(past.empty())std::cout<<"ANNULER RIEN\n";else{future.push_back(value);value=past.back();past.pop_back();last=0;std::cout<<"ANNULER "<<value<<'\n';}}else if(op=="REFAIRE"){last=0;if(future.empty())std::cout<<"REFAIRE RIEN\n";else{past.push_back(value);value=future.back();future.pop_back();std::cout<<"REFAIRE "<<value<<'\n';}}}std::cout<<"VALEUR "<<value<<"\nPASSES "<<past.size()<<"\nFUTURS "<<future.size()<<"\nEMPILES "<<push<<"\nFUSIONNES "<<merge<<"\nOUBLIES "<<forgot<<'\n';}
