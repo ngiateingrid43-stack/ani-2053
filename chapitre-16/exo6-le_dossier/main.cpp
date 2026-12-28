@@ -1,0 +1,10 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+#include <cctype>
+using namespace std;
+bool suffix(const string &s,const string &e){return s.size()>=e.size()&&s.compare(s.size()-e.size(),e.size(),e)==0;}
+bool source(const string &s){if(suffix(s,".cpp")||suffix(s,".h")||suffix(s,".hpp")||suffix(s,".inl"))return true;size_t start=0;while(true){size_t end=s.find('/',start);if(end==string::npos)break;if(s.substr(start,end-start)=="src")return true;start=end+1;}return false;}
+int main(){int n;cin>>n;unordered_map<string,long long> files;vector<string> paths,src;string exe;bool example=false;for(int i=0;i<n;i++){string p;long long lines;cin>>p>>lines;paths.push_back(p);files[p]=lines;if(exe.empty()&&p.find('/')==string::npos&&suffix(p,".exe"))exe=p;if(p.rfind("exemples/",0)==0&&p.size()>9&&p.back()!='/')example=true;if(source(p))src.push_back(p);}int m;cin>>m;vector<string> missing;for(int i=0;i<m;i++){string p;cin>>p;if(!files.count(p))missing.push_back(p);}string prog="MANQUE";if(!exe.empty()){string low=exe;transform(low.begin(),low.end(),low.begin(),[](unsigned char c){return static_cast<char>(tolower(c));});prog=(exe=="a.exe"||low.find("debug")!=string::npos)?"DOUTEUX":"OK";}cout<<"PROGRAMME "<<prog;if(!exe.empty())cout<<' '<<exe;cout<<"\nBESOINS "<<(missing.empty()?"OK":"MANQUE");for(auto &s:missing)cout<<' '<<s;string guide=!files.count("LISEZMOI.txt")||files["LISEZMOI.txt"]==0?"MANQUE":files["LISEZMOI.txt"]>11?"TROP_LONG":"OK";bool man=files.count("MANQUES.txt")&&files["MANQUES.txt"]>0,contact=files.count("CONTACT.txt")&&files["CONTACT.txt"]>0;cout<<"\nEXEMPLE "<<(example?"OK":"MANQUE")<<"\nMODE_D_EMPLOI "<<guide<<"\nMANQUES "<<(man?"OK":"MANQUE")<<"\nCONTACT "<<(contact?"OK":"MANQUE")<<"\nSOURCES "<<src.size()<<"\nA_RETIRER";if(src.empty())cout<<" AUCUN";for(auto &s:src)cout<<' '<<s;cout<<"\nVERDICT "<<(prog=="OK"&&missing.empty()&&example&&guide=="OK"&&man&&contact&&src.empty()?"LIVRABLE":"A_REPRENDRE")<<'\n';}

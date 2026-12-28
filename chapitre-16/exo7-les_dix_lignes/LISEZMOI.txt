@@ -1,0 +1,11 @@
+Songo'o — jouer une partie
+1. Double-cliquez sur Songo'o pour ouvrir le jeu.
+2. Cliquez pour passer la présentation si elle apparaît.
+3. Cliquez sur Nouvelle partie dans le menu.
+4. Choisissez de jouer à deux ou contre la machine.
+5. Cliquez sur un trou de votre côté pour jouer.
+6. Attendez que les graines soient semées.
+7. Laissez l'autre joueur ou la machine jouer à son tour.
+8. Continuez jusqu'à la fin de la partie.
+9. Cliquez sur Menu pour revenir à l'accueil.
+10. Cliquez sur Entraînement pour découvrir les règles et les gestes.

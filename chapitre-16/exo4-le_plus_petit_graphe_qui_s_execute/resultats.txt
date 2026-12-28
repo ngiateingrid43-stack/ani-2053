@@ -1,0 +1,9 @@
+connexion execution : ok
+connexion donnees : type-incompatible
+plan : ok
+etapes : 3
+par le graphe : 0
+le noeud seul : 5
+connexion apres correction : ok
+plan apres correction : ok
+apres correction : 5

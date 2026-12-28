@@ -1,0 +1,11 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <unordered_map>
+#include <set>
+using namespace std;
+struct Node{string name;unordered_map<string,string> in,out;};
+struct Link{int a,b;string output,input;bool bad;};
+int main(){string policy;if(!(cin>>policy))return 0;vector<Node> nodes;unordered_map<string,int> ids;set<pair<string,string>> conv;vector<Link> links;string cmd;
+ while(cin>>cmd){if(cmd=="NOEUD"){string a;cin>>a;ids[a]=nodes.size();nodes.push_back({a,{},{}});}else if(cmd=="ENTREE"||cmd=="SORTIE"){string a,p,t;cin>>a>>p>>t;if(cmd=="ENTREE")nodes[ids[a]].in[p]=t;else nodes[ids[a]].out[p]=t;}else if(cmd=="CONVERSION"){string a,b;cin>>a>>b;conv.insert({a,b});}else if(cmd=="LIER"){string a,o,b,i;cin>>a>>o>>b>>i;cout<<"LIER "<<a<<' '<<o<<' '<<b<<' '<<i<<' ';if(!ids.count(a)||!ids.count(b)){cout<<"REFUSE NOEUD_INCONNU\n";continue;}int x=ids[a],y=ids[b];if(x==y){cout<<"REFUSE MEME_NOEUD\n";continue;}if(!nodes[x].out.count(o)||!nodes[y].in.count(i)){if(nodes[x].in.count(o)||nodes[y].out.count(i))cout<<"REFUSE SENS\n";else cout<<"REFUSE PRISE_INCONNUE\n";continue;}string from=nodes[x].out[o],to=nodes[y].in[i];bool bad=from!=to&&!conv.count({from,to});if(bad&&policy=="EMPECHER"){cout<<"REFUSE TYPE\n";continue;}vector<bool> seen(nodes.size());vector<int> st(1,y);seen[y]=true;while(!st.empty()){int u=st.back();st.pop_back();for(auto &l:links)if(l.a==u&&!seen[l.b]){seen[l.b]=true;st.push_back(l.b);}}if(seen[x]){cout<<"REFUSE BOUCLE\n";continue;}bool replace=false;for(auto it=links.begin();it!=links.end();++it)if(it->b==y&&it->input==i){links.erase(it);replace=true;break;}links.push_back({x,y,o,i,bad});cout<<(bad&&policy=="SIGNALER"?"ROUGE":"ACCEPTE")<<(replace?" REMPLACE":"")<<'\n';}}
+ int bad=0;for(auto &l:links)bad+=l.bad;cout<<"LIENS "<<links.size()<<"\nFAUTIFS "<<bad<<"\nSIGNALES "<<(policy=="SIGNALER"?bad:0)<<"\nORDRE";if(nodes.empty())cout<<" AUCUN";vector<bool> done(nodes.size());size_t count=0;while(count<nodes.size()){bool progress=false;for(size_t i=0;i<nodes.size();i++){if(done[i])continue;bool ready=true;for(auto &l:links)if(l.b==static_cast<int>(i)&&!done[l.a])ready=false;if(ready){done[i]=true;count++;progress=true;cout<<' '<<nodes[i].name;}}if(!progress)break;}cout<<"\nEXECUTION "<<(bad?"ECHEC":"OK")<<'\n';}

@@ -1,0 +1,32 @@
+commit : 9fa657a11
+Dépôt : https://github.com/Rihen-Universe/Nkentseu
+
+La commande des inclusions : git grep -n -E '^[[:space:]]*#[[:space:]]*include.*NkGraphDocument[.]h'
+Hors du dossier : 4
+Dont du code : 4
+Ceux qui l'emploient : 3
+
+Détail des fichiers hors de Kernel/Runtime/NKGraph :
+- Applications/NKEditMeshHarness/src/main.cpp:42 : code d'un banc d'essai ; utilise NkEvalPlan et BuildPlan, notamment lignes 2158-2159.
+- Applications/NkMatGraphCheck/src/main.cpp:207 : code d'un banc d'essai ; utilise NkEvalPlan et BuildPlan, notamment lignes 6409-6410.
+- Docs/exemples/Runtime/NKGraph/document_et_plan.cpp:7 : code d'un exemple de documentation, compilé et vérifié ; utilise NkEvalPlan et BuildPlan, lignes 57-58. Ce n'est pas une bibliothèque de production.
+- Kernel/Runtime/NKRenderer/src/NKRenderer/Materials/Graph/NkMatGraphTypes.h:48 : code d'une bibliothèque de prototypes de matériaux ; n'utilise ni NkEvalPlan ni BuildPlan, mais les constantes NK_NODE_GROUP_IN, NK_NODE_GROUP_OUT et NK_NODE_INSTANCE aux lignes 1831-1834.
+
+La commande de la definition : git grep -n -w BuildPlan
+La definition : Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380
+Appels hors des bancs : 1
+L'appel hors des bancs est l'exemple de documentation Docs/exemples/Runtime/NKGraph/document_et_plan.cpp:58 ; il ne constitue pas un usage métier en production.
+
+Classement des mentions de la commande :
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.h : lignes 97, 181 et 197, commentaires ; ligne 203, déclaration.
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380 : définition inline avec corps.
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphGroup.inl:115 : commentaire.
+- Applications/NKEditMeshHarness/src/main.cpp:2159, 2210, 2241, 2253, 2263, 2285, 2333, 2334 et 2398 : appels dans un banc.
+- Applications/NkMatGraphCheck/src/main.cpp:6410, 6459 et 6761 : appels dans un banc ; lignes 6436 et 6759 : commentaires.
+- Docs/exemples/Runtime/NKGraph/document_et_plan.cpp:58 : appel dans un exemple compilé de documentation.
+- Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:115, 144, 161 et 177 : appels dans un banc ; lignes 116, 145, 162 et 178 : chaînes affichées par ce banc.
+- Kernel/Runtime/NKGraph/tests/mesure_groupes.sortie.txt:27, 36, 41 et 45 : texte de sortie enregistré, pas des appels.
+- Docs/reference/fr/NKGraph/NkGraphDocument.md:34,83 et Docs/traductions/en/NKGraph.json:20,30,112 : documentation et traduction.
+- Kernel/Runtime/NKGraph/CATALOGUE_NOEUDS.md:191, ROADMAP.md:215 et SPECIFICATION_VISUELLE.md:1189,2361 : documentation.
+
+Mon verdict : SANS_CONSOMMATEUR. Dans les fichiers examinés, les appels sont dans des bancs ou un exemple de documentation ; la bibliothèque de matériaux inclut le document pour les constantes de groupes et n'appelle pas le plan. Cette conclusion porte sur le commit cité et la recherche effectuée, pas sur toutes les utilisations possibles de NKGraph.

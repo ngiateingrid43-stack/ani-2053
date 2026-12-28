@@ -1,0 +1,5 @@
+commit : 9fa657a11
+Ou cela s'arrete : VALIDATION
+La ligne : Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.inl:577-579 ; la ligne 579 renvoie NK_LinkError_Type_Mismatch.
+Le temoin : par le graphe : 0 ; le noeud seul : 5 ; apres correction : 5. Le premier Connect est accepté, le lien de données est refusé pour incompatibilité des types reel et texte, alors que BuildPlan retourne ok et trois étapes. Après l'autorisation explicite reel vers texte et une nouvelle connexion, la valeur atteint l'affichage.
+Ce que le projet devra faire : vérifier chaque résultat de connexion et rendre l'erreur visible. Le consommateur doit déclarer les conversions autorisées et exécuter leur sémantique ; l'exemple transporte ici un réel numérique vers l'affichage et ne réalise pas une conversion générale en chaîne.
